@@ -20,7 +20,8 @@ final class FedoraExporter implements AttemptExporter {
             "http://cdr.unc.edu/definitions/model#Folder",
             "http://cdr.unc.edu/definitions/model#Collection",
             "http://cdr.unc.edu/definitions/model#AdminUnit",
-            "http://cdr.unc.edu/definitions/model#DepositRecord");
+            "http://cdr.unc.edu/definitions/model#DepositRecord",
+            "http://cdr.unc.edu/definitions/model#Tombstone");
 
     private final ResourceExporter exporter;
 
