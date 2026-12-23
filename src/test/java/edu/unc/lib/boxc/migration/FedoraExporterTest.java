@@ -15,6 +15,15 @@ class FedoraExporterTest {
     private Path tempDir;
 
     @Test
+    void acceptsTombstoneOnlyRoot() throws Exception {
+        final Path tombstone = tempDir.resolve("tombstone.nt");
+        Files.writeString(tombstone, "<info:fedora/root> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> "
+                + "<http://cdr.unc.edu/definitions/model#Tombstone> .\n");
+
+        assertDoesNotThrow(() -> FedoraExporter.validateArchivalGroup(tombstone, UUID.randomUUID()));
+    }
+
+    @Test
     void acceptsConfiguredArchivalGroupTypeAndRejectsOtherRoots() throws Exception {
         final Path archivalGroup = tempDir.resolve("archival-group.nt");
         Files.writeString(archivalGroup, "<info:fedora/root> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> "
